@@ -3,70 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Moonlight</title>
 
+<meta name="description"
+      content="Moonlight is a modern astronomy application featuring lunar observation, celestial navigation, advanced calendars and astronomy resources.">
+
 <style>
-body{
+
+:root{
+    --bg:#070b16;
+    --bg-secondary:#111827;
+    --card:rgba(18,27,46,0.85);
+    --accent:#7dd3fc;
+    --accent2:#60a5fa;
+    --text:#f8fafc;
+    --text-secondary:#cbd5e1;
+    --border:rgba(255,255,255,0.08);
+}
+
+*{
     margin:0;
-    font-family:Arial, sans-serif;
-    background:#0f172a;
-    color:white;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, Arial, sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at top, #1e293b 0%, #070b16 55%),
+        #070b16;
+    min-height:100vh;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:50px 20px;
 }
 
 .hero{
     text-align:center;
-    padding:80px 20px;
+    margin-bottom:50px;
+}
+
+.moon{
+    width:140px;
+    height:140px;
+    margin:0 auto 25px auto;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 35% 30%,
+        #ffffff 0%,
+        #f8fafc 40%,
+        #dbeafe 70%,
+        #93c5fd 100%);
+    box-shadow:
+        0 0 30px rgba(125,211,252,0.4),
+        0 0 80px rgba(96,165,250,0.2);
 }
 
 h1{
-    font-size:56px;
+    font-size:60px;
+    margin-bottom:10px;
 }
 
 .subtitle{
-    font-size:22px;
-    color:#cbd5e1;
+    max-width:700px;
+    margin:auto;
+    color:var(--text-secondary);
+    font-size:20px;
+    line-height:1.8;
 }
 
-.buttons{
+.card{
+    background:var(--card);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:40px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
     margin-top:30px;
 }
 
-a.button{
-    display:inline-block;
-    margin:10px;
-    padding:14px 28px;
-    border-radius:12px;
+.button{
     text-decoration:none;
-    background:#2563eb;
     color:white;
+    background:linear-gradient(
+        135deg,
+        var(--accent2),
+        var(--accent)
+    );
+    padding:14px 24px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.25s;
+}
+
+.button:hover{
+    transform:translateY(-2px);
+}
+
+.features{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.feature{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:18px;
+    padding:24px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:var(--text-secondary);
+    line-height:1.7;
 }
 
 .footer{
     text-align:center;
-    padding:20px;
+    margin-top:50px;
     color:#94a3b8;
 }
+
+.footer a{
+    color:#7dd3fc;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:42px;
+    }
+
+    .subtitle{
+        font-size:18px;
+    }
+
+    .card{
+        padding:28px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="hero">
-    <h1>🌙 Moonlight</h1>
+<div class="container">
 
-    <p class="subtitle">
-        Elegant lunar calendars, prayer times,
-        moon phases and astronomical tools.
-    </p>
+    <section class="hero">
 
-    <div class="buttons">
-        <a class="button" href="/privacy">Privacy Policy</a>
-        <a class="button" href="/support">Support</a>
+        <div class="moon"></div>
+
+        <h1>Moonlight</h1>
+
+        <p class="subtitle">
+            Astronomy, lunar observation, celestial navigation and
+            advanced calendars in a modern and distraction‑free experience.
+        </p>
+
+    </section>
+
+    <section class="card">
+
+        <h2 style="text-align:center;margin-bottom:15px;">
+            Discover the Night Sky
+        </h2>
+
+        <p style="text-align:center;color:#cbd5e1;line-height:1.8;">
+            Moonlight helps astronomy enthusiasts explore the Moon,
+            celestial events, navigation tools and alternative calendars
+            through a clean and elegant interface designed for everyday use.
+        </p>
+
+        <div class="links">
+
+            <a class="button"
+               href="/privacy/">
+               Privacy Policy
+            </a>
+
+            <a class="button"
+               href="/terms/">
+               Terms of Use
+            </a>
+
+            <a class="button"
+               href="/support/">
+               Support
+            </a>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>🌙 Lunar Center</h3>
+                <p>
+                    Track moon phases and lunar information.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>🔭 Observation Center</h3>
+                <p>
+                    Prepare astronomical observations and sky sessions.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>🧭 Navigation Center</h3>
+                <p>
+                    Explore celestial navigation and orientation tools.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>📅 Advanced Calendars</h3>
+                <p>
+                    Gregorian, Julian, Hijri and Chinese calendars.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+
+        © 2026 Moonlight · Developed by Saïd Khaldoun
+
+        <br><br>
+
+        <a href="/privacy/">Privacy</a>
+        ·
+        <a href="/terms/">Terms</a>
+        ·
+        <a href="/support/">Support</a>
+
     </div>
-</div>
 
-<div class="footer">
-    © 2026 Moonlight
 </div>
 
 </body>
